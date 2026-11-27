@@ -1,86 +1,500 @@
-body{
-font-family: sans-serif;
-background:black;
-color:black;        
-margin:0;
-padding: 0%;
-text-align:center;
-}
+/* =========================
+   VARIABLES
+========================= */
 
-.sobre{
-    background-color: antiquewhite;
-}
-header{
-padding:  ;
-margin:  ;
-}
-.header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:10px 15px;
-background:antiquewhite;
-}
+:root {
+    --bg: #10130f;
+    --bg-light: #191e17;
+    --gold: #d9ad55;
+    --gold-light: #f4d58b;
+    --white: #f5f3ed;
+    --gray: #aaa99f;
 
-ul{
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}
-h1{
-    padding: 2px;
-    margin: 3px;
-letter-spacing:4px;
-color: goldenrod;
-font-size: 26px;
-}
-p{
-    grid-column-start:unset;
-}
-
-section{
-margin:30px auto;
-width:90%;
-max-width:600px;
-padding:20px;
-border-radius:12px;
-background-color: chocolate;
-color: #000000;
+    --container: 1150px;
 }
 
 
-.logo img{
-width:60px;
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.logo img {
+    width: 45px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav a {
+    font-size: 14px;
+    color: var(--gray);
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--gold);
+}
+
+.nav .nav-btn {
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 30px;
+}
+
+
+/* =========================
+   BOTONES
+========================= */
 
 .btn {
-background: black;
-color: orange;
-border: none;
-padding: 10px 18px;
-border-radius: 20px;
-cursor: pointer;
-text-decoration: none;
-font-weight: bold;
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    background: var(--gold);
+    color: #17150e;
+
+    border-radius: 30px;
+    font-weight: bold;
+
+    transition: 0.3s;
 }
 
-@media (max-width:768px){
-
-.header{
-flex-direction:column;
-gap:12px;
+.btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
 }
 
-h1{
-font-size:32px;
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    max-width: var(--container);
+    min-height: 570px;
+
+    margin: auto;
+    padding: 80px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
 }
 
-.btn{
-width:100%;
+.hero-content {
+    max-width: 550px;
 }
 
-section{
-width:90%;
-padding:15px;
+.tagline,
+.section-tag {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
 }
+
+.hero h1 {
+    font-size: clamp(50px, 7vw, 85px);
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    color: var(--gray);
+    max-width: 420px;
+    margin-bottom: 30px;
+}
+
+.hero-image img {
+    width: 260px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 35px #d9ad5530);
+}
+
+
+/* =========================
+   SOBRE NOSOTROS
+========================= */
+
+.about {
+    text-align: center;
+    padding: 110px 25px;
+    background: var(--bg-light);
+}
+
+.about h2,
+.occasions h2,
+.prices h2,
+.contact h2 {
+    font-size: 38px;
+    margin: 15px 0 25px;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--gray);
+}
+
+
+/* =========================
+   OCASIONES
+========================= */
+
+.occasions {
+    max-width: var(--container);
+    margin: auto;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.cards {
+    margin-top: 45px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--bg-light);
+    padding: 30px 20px;
+    border: 1px solid #ffffff10;
+    border-radius: 12px;
+
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.card span {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.card h3 {
+    margin: 20px 0 10px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+
+/* =========================
+   PRODUCTO
+========================= */
+
+.product {
+    background:
+        linear-gradient(90deg, #10130f, #191e17);
+
+    padding: 100px 25px;
+}
+
+.product-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.product h2 {
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.product p {
+    color: var(--gray);
+}
+
+.product-detail {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.product-detail strong {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.product-detail span {
+    color: var(--gray);
+}
+
+
+/* =========================
+   PRECIOS
+========================= */
+
+.prices {
+    padding: 110px 25px;
+    text-align: center;
+}
+
+.price-container {
+    max-width: 1050px;
+    margin: 50px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.price-card {
+    position: relative;
+
+    background: var(--bg-light);
+    border: 1px solid #ffffff15;
+    border-radius: 15px;
+
+    padding: 40px 20px;
+}
+
+.price-card h3 {
+    font-size: 20px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 42px;
+    font-weight: bold;
+    margin: 20px 0 0;
+}
+
+.price-card > span:not(.badge) {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.price-card > p:last-child {
+    color: var(--gray);
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.featured {
+    border: 1px solid var(--gold);
+    transform: scale(1.04);
+}
+
+.badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: var(--gold);
+    color: #17150e;
+
+    padding: 5px 20px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   COLABORACIONES
+========================= */
+
+.collaboration {
+    background: var(--bg-light);
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.collaboration h2 {
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.collaboration p {
+    max-width: 550px;
+    margin: 20px auto 30px;
+    color: var(--gray);
+}
+
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contact {
+    padding: 110px 25px;
+    text-align: center;
+}
+
+.contact p {
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.instagram {
+    display: block;
+    margin-top: 25px;
+    color: var(--gold);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 40px 20px;
+    background: #090c08;
+
+    text-align: center;
+    border-top: 1px solid #ffffff10;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.footer p {
+    color: var(--gray);
+    margin: 5px 0 20px;
+}
+
+.footer small {
+    color: #777;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .price-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .featured {
+        transform: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about h2,
+    .occasions h2,
+    .prices h2,
+    .contact h2 {
+        font-size: 30px;
+    }
+
+    .product h2 {
+        font-size: 35px;
+    }
+
 }
